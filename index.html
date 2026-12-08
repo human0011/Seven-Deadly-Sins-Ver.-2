@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08050d">
 <title>The Seven Deadly Sins — Seven Wonders of Corruption</title>
+
+<!-- CSS START -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Special+Elite&display=swap');
 
@@ -15,97 +18,320 @@
   --muted: #a99caf;
   --accent: #bd63ff;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
-  margin: 0; min-height: 100vh; color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
   background:
     radial-gradient(ellipse at 50% 5%, rgba(105, 43, 143, .2), transparent 42%),
     radial-gradient(ellipse at 10% 80%, rgba(70, 28, 94, .12), transparent 40%),
     var(--bg);
   font-family: 'Special Elite', Georgia, serif;
 }
+
 body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  background-image: radial-gradient(#fff8 1px, transparent 1px), radial-gradient(#bd63ff66 1px, transparent 1px);
-  background-size: 83px 83px, 137px 137px; background-position: 0 0, 40px 60px;
-  opacity: .22; animation: drift 35s linear infinite;
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(#fff8 1px, transparent 1px),
+    radial-gradient(#bd63ff66 1px, transparent 1px);
+  background-size: 83px 83px, 137px 137px;
+  background-position: 0 0, 40px 60px;
+  opacity: .22;
+  animation: drift 35s linear infinite;
 }
-@keyframes drift { to { background-position: 300px 500px, -300px 250px; } }
-a { color: inherit; text-decoration: none; }
-.intro { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 45px 20px 30px; }
+
+@keyframes drift {
+  to { background-position: 300px 500px, -300px 250px; }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* INTRO SECTION */
+
+.intro {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 45px 20px 30px;
+}
+
 .intro-inner { max-width: 900px; }
-.rune { color: #d6a2ff; font-size: 35px; text-shadow: 0 0 25px #a64dff; margin-bottom: 22px; }
-.eyebrow { color: #c79be2; letter-spacing: 5px; font-size: 11px; line-height: 1.8; }
-h1,h2,h3,.sin-name { font-family: Cinzel, Georgia, serif; }
-.intro h1 { font-size: clamp(42px, 9vw, 100px); line-height: 1.02; letter-spacing: 5px; margin: 16px 0; text-shadow: 0 0 35px #8b31c955; }
+
+.rune {
+  color: #d6a2ff;
+  font-size: 35px;
+  text-shadow: 0 0 25px #a64dff;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #c79be2;
+  letter-spacing: 5px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+h1, h2, h3, .sin-name {
+  font-family: Cinzel, Georgia, serif;
+}
+
+.intro h1 {
+  font-size: clamp(42px, 9vw, 100px);
+  line-height: 1.02;
+  letter-spacing: 5px;
+  margin: 16px 0;
+  text-shadow: 0 0 35px #8b31c955;
+}
+
 .intro h1 span { color: #c58be9; }
-.subtitle { color: #b7a8c0; letter-spacing: 3px; font-size: 12px; margin: 25px 0 36px; }
+
+.subtitle {
+  color: #b7a8c0;
+  letter-spacing: 3px;
+  font-size: 14px;
+  margin: 25px 0 36px;
+}
+
 .enter {
-  display: inline-block; padding: 15px 28px; border: 1px solid #b978df;
-  color: #f2ddff; letter-spacing: 3px; font: 12px Cinzel, serif;
-  background: linear-gradient(135deg, #321342, #120b1a); transition: .25s;
+  display: inline-block;
+  padding: 15px 28px;
+  border: 1px solid #b978df;
+  color: #f2ddff;
+  letter-spacing: 3px;
+  font: 13px Cinzel, serif;
+  background: linear-gradient(135deg, #321342, #120b1a);
+  transition: .25s;
   box-shadow: 0 0 25px #8d35c533;
 }
-.enter:hover { background: #57216e; box-shadow: 0 0 35px #ad55e888; transform: translateY(-3px); }
-.intro-note { color: #74677d; font-size: 10px; letter-spacing: 3px; margin-top: 55px; }
+
+.enter:hover {
+  background: #57216e;
+  box-shadow: 0 0 35px #ad55e888;
+  transform: translateY(-3px);
+}
+
+.intro-note {
+  color: #74677d;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 55px;
+}
+
+/* HOME SECTION */
 
 #home { padding: 45px 22px 55px; }
-body:has(.sin-page:target) #home { display: none; }
-.heading { text-align: center; margin: 0 auto 35px; }
-.heading p { color: #a98ab9; letter-spacing: 4px; font-size: 10px; }
-.heading h2 { font-size: clamp(25px, 5vw, 42px); letter-spacing: 4px; margin: 12px 0; }
-.heading-line { width: 100px; height: 1px; display: block; margin: 20px auto; background: linear-gradient(90deg, transparent, #c58be9, transparent); }
-.heading .sub { color: #756a7d; letter-spacing: 2px; }
+
+body:has(.sin-page:target) #home {
+  display: none;
+}
+
+.heading {
+  text-align: center;
+  margin: 0 auto 35px;
+}
+
+.heading p {
+  color: #a98ab9;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.heading h2 {
+  font-size: clamp(25px, 5vw, 42px);
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.heading-line {
+  width: 100px;
+  height: 1px;
+  display: block;
+  margin: 20px auto;
+  background: linear-gradient(90deg, transparent, #c58be9, transparent);
+}
+
+.heading .sub {
+  color: #756a7d;
+  letter-spacing: 2px;
+}
+
+/* SEVEN SINS CIRCLE */
 
 .sin-grid {
   --orbit-size: min(88vw, 680px, calc(100dvh - 210px));
-  position: relative; width: var(--orbit-size); aspect-ratio: 1;
-  margin: 0 auto; border: 1px solid #d8c8e8;
-  border-radius: 50%; background: radial-gradient(circle, #1a1020, #050308 70%);
+  position: relative;
+  width: var(--orbit-size);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid #d8c8e8;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1020, #050308 70%);
   box-shadow: 0 0 35px #8500ff33, inset 0 0 45px #bd63ff18;
 }
-.sin-grid::before, .sin-grid::after {
-  content: ""; position: absolute; border: 1px solid #bd63ff66;
-  border-radius: 50%; pointer-events: none;
-}
-.sin-grid::before { inset: 4%; animation: ringSpin 35s linear infinite; }
-.sin-grid::after { inset: 23%; border-style: dashed; opacity: .55; animation: ringSpin 45s linear infinite reverse; }
-@keyframes ringSpin { to { transform: rotate(360deg); } }
 
-.orbit-ring { position: absolute; inset: 0; border-radius: 50%; animation: orbitSpin 32s linear infinite; }
-@keyframes orbitSpin { to { transform: rotate(360deg); } }
+.sin-grid::before,
+.sin-grid::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #bd63ff66;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sin-grid::before {
+  inset: 4%;
+  animation: ringSpin 35s linear infinite;
+}
+
+.sin-grid::after {
+  inset: 23%;
+  border-style: dashed;
+  opacity: .55;
+  animation: ringSpin 45s linear infinite reverse;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: orbitSpin 32s linear infinite;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* CENTER TITLE */
 
 .center-title {
-  position: absolute; z-index: 3; top: 50%; left: 50%;
-  width: 34%; height: 34%; transform: translate(-50%, -50%);
-  display: grid; place-items: center; border-radius: 50%;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 34%;
+  height: 34%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
   background: radial-gradient(circle, #21122b 0%, #0a0610 72%);
-  border: 1px solid #bd63ff88; box-shadow: 0 0 35px #8500ff55, inset 0 0 25px #bd63ff22;
+  border: 1px solid #bd63ff88;
+  box-shadow: 0 0 35px #8500ff55, inset 0 0 25px #bd63ff22;
 }
-.center-title img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 0 18px #8500ff99); animation: titlePulse 3s ease-in-out infinite; }
-@keyframes titlePulse { 50% { filter: drop-shadow(0 0 30px #bd63ff); } }
+
+.center-title img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #8500ff99);
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  50% { filter: drop-shadow(0 0 30px #bd63ff); }
+}
+
+/* SIN CARDS */
 
 .sin-card {
   --accent: #bd63ff;
-  position: absolute; left: 50%; top: 50%; z-index: 2;
-  width: clamp(78px, 16%, 112px); min-height: 125px;
-  overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 10px 6px; text-align: center; border: 1px solid color-mix(in srgb, var(--accent), transparent 45%);
-  border-radius: 10px; background: linear-gradient(160deg, rgba(38, 23, 48, .97), rgba(12, 8, 17, .98));
-  transform: translate(-50%, -50%); animation: cardCounterSpin 32s linear infinite;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: clamp(78px, 16%, 112px);
+  min-height: 125px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 45%);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(38, 23, 48, .97), rgba(12, 8, 17, .98));
+  transform: translate(-50%, -50%);
+  animation: cardCounterSpin 32s linear infinite;
   transition: border-color .3s, box-shadow .3s;
 }
-@keyframes cardCounterSpin { to { transform: translate(-50%, -50%) rotate(-360deg); } }
-.sin-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent), transparent 82%), transparent 60%); opacity: .8; }
-.sin-card:hover { border-color: var(--accent); box-shadow: 0 0 25px color-mix(in srgb, var(--accent), transparent 45%); }
-.sin-card img { position: relative; width: 76%; height: 76px; object-fit: contain; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent), transparent 30%)); transition: transform .3s; }
-.sin-card:hover img { transform: scale(1.08); }
-.sin-card strong { position: relative; font: 600 12px Cinzel, serif; letter-spacing: 2px; margin-top: 13px; color: var(--accent); }
-.sin-card small { position: relative; color: #a99caf; font-size: 8px; letter-spacing: 2px; margin-top: 6px; }
-.home-footer { text-align: center; color: #766b7d; letter-spacing: 4px; font-size: 10px; margin-top: 45px; }
 
-.sin-page { display: none; min-height: 100vh; padding: 30px 22px 60px; }
+@keyframes cardCounterSpin {
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+.sin-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent), transparent 82%), transparent 60%);
+  opacity: .8;
+}
+
+.sin-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--accent), transparent 45%);
+}
+
+.sin-card img {
+  position: relative;
+  width: 76%;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent), transparent 30%));
+  transition: transform .3s;
+}
+
+.sin-card:hover img { transform: scale(1.08); }
+
+.sin-card strong {
+  position: relative;
+  font: 600 13px Cinzel, serif;
+  letter-spacing: 2px;
+  margin-top: 13px;
+  color: var(--accent);
+}
+
+.sin-card small {
+  position: relative;
+  color: #a99caf;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.home-footer {
+  text-align: center;
+  color: #766b7d;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-top: 45px;
+}
+
+/* DETAILS PAGE */
+
+.sin-page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 22px 60px;
+}
+
 .sin-page:target {
   display: block;
   animation: appear .45s ease both;
@@ -113,61 +339,239 @@ body:has(.sin-page:target) #home { display: none; }
     linear-gradient(rgba(8, 5, 13, .78), rgba(8, 5, 13, .88)),
     var(--wonder-bg) center / cover fixed;
 }
-@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-.detail-wrap { width: min(1050px, 100%); margin: 0 auto; }
-.back {
-  display: inline-block; padding: 11px 16px; border: 1px solid #65516f; color: #d8c8e2;
-  font: 11px Cinzel, serif; letter-spacing: 2px; background: #160e1d; transition: .2s;
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
-.back:hover { border-color: var(--accent); color: white; }
-.detail-top { text-align: center; margin: 34px 0 32px; }
-.detail-top .number { color: var(--accent); letter-spacing: 5px; font-size: 11px; }
-.detail-top h1 { color: var(--accent); font-size: clamp(38px, 8vw, 72px); letter-spacing: 5px; margin: 10px 0; text-shadow: 0 0 30px color-mix(in srgb, var(--accent), transparent 60%); }
-.latin { color: #b4a6bd; letter-spacing: 5px; font-size: 13px; }
-.owner { color: #98899f; font-size: 12px; margin-top: 18px; }
-.detail-layout { display: grid; grid-template-columns: minmax(230px, .8fr) 1.2fr; gap: 42px; align-items: center; }
-.art { min-height: 350px; display: grid; place-items: center; position: relative; }
-.art::before,.art::after { content: ""; position: absolute; width: min(310px, 80vw); aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent), transparent 65%); border-radius: 50%; box-shadow: 0 0 35px color-mix(in srgb, var(--accent), transparent 88%); }
-.art::after { width: min(260px, 68vw); border-style: dashed; animation: rotate 45s linear infinite; }
-@keyframes rotate { to { transform: rotate(360deg); } }
-.art img { position: relative; z-index: 1; width: min(260px, 68vw); max-height: 320px; object-fit: contain; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent), transparent 35%)); }
-.copy { padding: 28px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--accent), transparent 70%); box-shadow: 0 15px 45px #0007; }
-.section-label { color: var(--accent); font: 11px Cinzel, serif; letter-spacing: 3px; margin: 0 0 13px; }
-.copy h2 { font-size: 20px; letter-spacing: 2px; margin: 0 0 13px; }
-.copy p { color: #d0c6d6; line-height: 1.9; font-size: 15px; margin: 0 0 28px; }
+
+.detail-wrap {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 1px solid #65516f;
+  color: #d8c8e2;
+  font: 12px Cinzel, serif;
+  letter-spacing: 2px;
+  background: #160e1d;
+  transition: .2s;
+}
+
+.back:hover {
+  border-color: var(--accent);
+  color: white;
+}
+
+.detail-top {
+  text-align: center;
+  margin: 34px 0 32px;
+}
+
+.detail-top .number {
+  color: var(--accent);
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.detail-top h1 {
+  color: var(--accent);
+  font-size: clamp(38px, 8vw, 72px);
+  letter-spacing: 5px;
+  margin: 10px 0;
+  text-shadow: 0 0 30px color-mix(in srgb, var(--accent), transparent 60%);
+}
+
+.latin {
+  color: #b4a6bd;
+  letter-spacing: 5px;
+  font-size: 14px;
+}
+
+.owner {
+  color: #98899f;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, .8fr) 1.2fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.art {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.art::before,
+.art::after {
+  content: "";
+  position: absolute;
+  width: min(310px, 80vw);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 65%);
+  border-radius: 50%;
+  box-shadow: 0 0 35px color-mix(in srgb, var(--accent), transparent 88%);
+}
+
+.art::after {
+  width: min(260px, 68vw);
+  border-style: dashed;
+  animation: rotate 45s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.art img {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 68vw);
+  max-height: 320px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent), transparent 35%));
+}
+
+.copy {
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 70%);
+  box-shadow: 0 15px 45px #0007;
+}
+
+.section-label {
+  color: var(--accent);
+  font: 12px Cinzel, serif;
+  letter-spacing: 3px;
+  margin: 0 0 13px;
+}
+
+.copy h2 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin: 0 0 13px;
+}
+
+.copy p {
+  color: #d0c6d6;
+  line-height: 1.9;
+  font-size: 16px;
+  margin: 0 0 28px;
+}
+
 .copy p:last-child { margin-bottom: 0; }
-.wonder-label { text-align: center; margin: 42px 0 18px; color: var(--accent); letter-spacing: 3px; font: 12px Cinzel, serif; }
-.wonder-label strong { display: block; color: #eee4f4; font-size: clamp(20px, 4vw, 30px); margin: 9px 0; }
-.wonder-label span { color: #a99caf; font: 11px 'Special Elite', serif; letter-spacing: 3px; }
-.detail-footer { text-align: center; color: #766b7d; letter-spacing: 3px; font-size: 10px; margin-top: 55px; }
+
+.wonder-label {
+  text-align: center;
+  margin: 42px 0 18px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  font: 13px Cinzel, serif;
+}
+
+.wonder-label strong {
+  display: block;
+  color: #eee4f4;
+  font-size: clamp(20px, 4vw, 30px);
+  margin: 9px 0;
+}
+
+.wonder-label span {
+  color: #a99caf;
+  font: 12px 'Special Elite', serif;
+  letter-spacing: 3px;
+}
+
+.detail-footer {
+  text-align: center;
+  color: #766b7d;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-top: 55px;
+}
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 800px) {
-  .sin-grid { --orbit-size: min(94vw, calc(100dvh - 210px)); }
-  .sin-card { width: 15%; min-height: 105px; }
+  .sin-grid {
+    --orbit-size: min(94vw, calc(100dvh - 210px));
+  }
+
+  .sin-card {
+    width: 15%;
+    min-height: 105px;
+  }
+
   .sin-card img { height: 62px; }
-  .detail-layout { grid-template-columns: 1fr; gap: 15px; }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
   .art { min-height: 260px; }
   .art img { width: 210px; }
 }
+
 @media (max-width: 430px) {
   #home { padding-inline: 8px; }
-  .sin-grid { --orbit-size: min(94vw, calc(100dvh - 190px)); }
-  .sin-card { width: 17%; min-height: 82px; padding: 5px 2px; }
+
+  .sin-grid {
+    --orbit-size: min(94vw, calc(100dvh - 190px));
+  }
+
+  .sin-card {
+    width: 17%;
+    min-height: 82px;
+    padding: 5px 2px;
+  }
+
   .sin-card img { height: 45px; }
-  .sin-card strong { font-size: 9px; letter-spacing: 0; }
-  .sin-card small { font-size: 6px; letter-spacing: 0; }
-  .center-title { width: 32%; height: 32%; }
+
+  .sin-card strong {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .sin-card small {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .center-title {
+    width: 32%;
+    height: 32%;
+  }
+
   .copy { padding: 20px; }
-  .copy p { font-size: 14px; }
+  .copy p { font-size: 15px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 </style>
+<!-- CSS END -->
+
 </head>
 <body>
 
+<!-- HTML START -->
+
+<!-- INTRO -->
 <section class="intro" id="top">
   <div class="intro-inner">
     <div class="rune">✦</div>
@@ -179,6 +583,7 @@ body:has(.sin-page:target) #home { display: none; }
   </div>
 </section>
 
+<!-- HOME -->
 <main id="home">
   <header class="heading">
     <p>THE SEVEN GATES OF HUMAN CORRUPTION</p>
@@ -187,191 +592,269 @@ body:has(.sin-page:target) #home { display: none; }
     <p class="sub">A DARK ATLAS OF HUMAN CORRUPTION</p>
   </header>
 
+  <!-- SEVEN SINS CARDS -->
   <section class="sin-grid" aria-label="Choose one of the seven sins">
     <div class="orbit-ring" id="orbitRing">
+
       <a class="sin-card" style="--accent:#bd63ff" href="#pride">
-        <img src="pride.png" alt="Pride artwork"><strong>PRIDE</strong><small>SUPERBIA</small>
+        <img src="pride.png" alt="Pride artwork">
+        <strong>PRIDE</strong><small>SUPERBIA</small>
       </a>
+
       <a class="sin-card" style="--accent:#ffd34e" href="#greed">
-        <img src="greed.png" alt="Greed artwork"><strong>GREED</strong><small>AVARITIA</small>
+        <img src="greed.png" alt="Greed artwork">
+        <strong>GREED</strong><small>AVARITIA</small>
       </a>
+
       <a class="sin-card" style="--accent:#ff4d9a" href="#lust">
-        <img src="lust.png" alt="Lust artwork"><strong>LUST</strong><small>LUXURIA</small>
+        <img src="lust.png" alt="Lust artwork">
+        <strong>LUST</strong><small>LUXURIA</small>
       </a>
+
       <a class="sin-card" style="--accent:#45ff65" href="#envy">
-        <img src="envy.png" alt="Envy artwork"><strong>ENVY</strong><small>INVIDIA</small>
+        <img src="envy.png" alt="Envy artwork">
+        <strong>ENVY</strong><small>INVIDIA</small>
       </a>
+
       <a class="sin-card" style="--accent:#ff9a32" href="#gluttony">
-        <img src="gluttony.png" alt="Gluttony artwork"><strong>GLUTTONY</strong><small>GULA</small>
+        <img src="gluttony.png" alt="Gluttony artwork">
+        <strong>GLUTTONY</strong><small>GULA</small>
       </a>
+
       <a class="sin-card" style="--accent:#ff3030" href="#wrath">
-        <img src="wrath.png" alt="Wrath artwork"><strong>WRATH</strong><small>IRA</small>
+        <img src="wrath.png" alt="Wrath artwork">
+        <strong>WRATH</strong><small>IRA</small>
       </a>
+
       <a class="sin-card" style="--accent:#258bff" href="#sloth">
-        <img src="sloth.png" alt="Sloth artwork"><strong>SLOTH</strong><small>ACEDIA</small>
+        <img src="sloth.png" alt="Sloth artwork">
+        <strong>SLOTH</strong><small>ACEDIA</small>
       </a>
+
     </div>
-    <div class="center-title"><img src="title.png" alt="The Seven Deadly Sins title"></div>
+
+    <div class="center-title">
+      <img src="title.png" alt="The Seven Deadly Sins title">
+    </div>
   </section>
-  <footer class="home-footer">SEVEN SOULS ✦ SEVEN SINS ✦ SEVEN WONDERS</footer>
+
+  <footer class="home-footer">
+    SEVEN SOULS ✦ SEVEN SINS ✦ SEVEN WONDERS
+  </footer>
 </main>
 
+<!-- PRIDE PAGE -->
 <section class="sin-page" id="pride" style="--accent:#bd63ff; --wonder-bg:url('petra.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 01</div><h1>PRIDE</h1><div class="latin">SUPERBIA</div>
+      <div class="number">SIN NUMBER 01</div>
+      <h1>PRIDE</h1>
+      <div class="latin">SUPERBIA</div>
       <p class="owner">Belongs to Gladerick Cyruz Pragatos</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="pride.png" alt="Pride artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Pride is excessive admiration of oneself. It is the belief that you are superior to others, refusing to accept your flaws, and placing your own importance above everything else. Pride blinds you to your imperfections.</p>
+
         <h2 class="section-label">WHY PETRA REPRESENTS PRIDE</h2>
         <p>Petra's monumental facades rise directly from rose-colored cliffs. Their imposing scale and grandeur symbolize Pride's desire to stand above everyone else and be remembered as untouchable. The magnificent city reflects the belief that nothing is greater than the self.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE KINGDOM OF SUPERIORITY<strong>PETRA</strong><span>JORDAN</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- GREED PAGE -->
 <section class="sin-page" id="greed" style="--accent:#ffd34e; --wonder-bg:url('machu-picchu.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 02</div><h1>GREED</h1><div class="latin">AVARITIA</div>
+      <div class="number">SIN NUMBER 02</div>
+      <h1>GREED</h1>
+      <div class="latin">AVARITIA</div>
       <p class="owner">Belongs to Raphael James Iglesias</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="greed.png" alt="Greed artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Greed is an insatiable desire for wealth, possessions, and power. No matter how much you have, it is never enough. It turns valuable things into obsessions and makes people sacrifice others for personal gain.</p>
+
         <h2 class="section-label">WHY MACHU PICCHU REPRESENTS GREED</h2>
         <p>The Inca citadel stands high among the mountains, surrounded by stone terraces and commanding views. Its hidden and elevated setting becomes a metaphor for Greed's endless search for more: gathering wealth, guarding possessions, and always wanting something beyond what is already owned.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE EMPIRE OF WEALTH<strong>MACHU PICCHU</strong><span>PERU</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- LUST PAGE -->
 <section class="sin-page" id="lust" style="--accent:#ff4d9a; --wonder-bg:url('taj-mahal.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 03</div><h1>LUST</h1><div class="latin">LUXURIA</div>
+      <div class="number">SIN NUMBER 03</div>
+      <h1>LUST</h1>
+      <div class="latin">LUXURIA</div>
       <p class="owner">Belongs to Alexander Rain Cabusao</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="lust.png" alt="Lust artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Lust is an overwhelming desire for physical pleasure. It allows attraction and temptation to overpower reason, respect, and self-control.</p>
+
         <h2 class="section-label">WHY THE TAJ MAHAL REPRESENTS LUST</h2>
         <p>The Taj Mahal is admired for its beauty, symmetry, reflective pools, and elegant gardens. These qualities symbolize the powerful attraction of desire. In this interpretation, its beauty represents temptation that can become consuming when attraction turns into obsession and overpowers self-control.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE GARDEN OF DESIRE<strong>TAJ MAHAL</strong><span>INDIA</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- ENVY PAGE -->
 <section class="sin-page" id="envy" style="--accent:#45ff65; --wonder-bg:url('chichen-itza.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 04</div><h1>ENVY</h1><div class="latin">INVIDIA</div>
+      <div class="number">SIN NUMBER 04</div>
+      <h1>ENVY</h1>
+      <div class="latin">INVIDIA</div>
       <p class="owner">Belongs to Rafael David Gregorio</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="envy.png" alt="Envy artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Envy is the painful feeling of wanting what someone else has. Instead of appreciating your own blessings, you become consumed by comparison, jealousy, and resentment toward another person's happiness or success.</p>
+
         <h2 class="section-label">WHY CHICHÉN ITZÁ REPRESENTS ENVY</h2>
         <p>The great stepped pyramid of Chichén Itzá dominates its surroundings and stands as a striking symbol of achievement. In this creative interpretation, its imposing presence reflects the habit of comparing oneself with others: always looking at what someone else has accomplished and feeling resentment instead of appreciating one's own worth.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE KINGDOM OF COMPARISON<strong>CHICHÉN ITZÁ</strong><span>MEXICO</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- GLUTTONY PAGE -->
 <section class="sin-page" id="gluttony" style="--accent:#ff9a32; --wonder-bg:url('colosseum.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 05</div><h1>GLUTTONY</h1><div class="latin">GULA</div>
+      <div class="number">SIN NUMBER 05</div>
+      <h1>GLUTTONY</h1>
+      <div class="latin">GULA</div>
       <p class="owner">Belongs to Jet Brian Villanueva</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="gluttony.png" alt="Gluttony artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Gluttony is the excessive consumption of food, drink, or anything that provides pleasure. It is the inability to recognize when enough is enough, allowing indulgence to become more important than moderation.</p>
+
         <h2 class="section-label">WHY THE COLOSSEUM REPRESENTS GLUTTONY</h2>
         <p>The Colosseum was a vast arena built for public spectacles and entertainment. Its immense scale becomes a metaphor for an appetite that constantly demands more. In this interpretation, the arena represents excessive indulgence and the pursuit of pleasure without recognizing limits.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE HALL OF EXCESS<strong>COLOSSEUM</strong><span>ROME, ITALY</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- WRATH PAGE -->
 <section class="sin-page" id="wrath" style="--accent:#ff3030; --wonder-bg:url('great-wall-of-china.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 06</div><h1>WRATH</h1><div class="latin">IRA</div>
+      <div class="number">SIN NUMBER 06</div>
+      <h1>WRATH</h1>
+      <div class="latin">IRA</div>
       <p class="owner">Belongs to Ethan Rivera</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="wrath.png" alt="Wrath artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Wrath is intense anger that overwhelms judgment. It creates the desire to hurt, punish, or destroy. When anger takes control, reason disappears and even the innocent can become victims.</p>
+
         <h2 class="section-label">WHY THE GREAT WALL OF CHINA REPRESENTS WRATH</h2>
         <p>The Great Wall stretches across vast and difficult terrain as a monumental system of defense. Its fortifications symbolize the barriers created by anger and hostility. In this interpretation, its watchtowers and defensive walls represent fury that turns into conflict, revenge, and destruction.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE FORTRESS OF FURY<strong>GREAT WALL OF CHINA</strong><span>CHINA</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- SLOTH PAGE -->
 <section class="sin-page" id="sloth" style="--accent:#258bff; --wonder-bg:url('angkor-wat.jpg')">
   <div class="detail-wrap">
     <a class="back" href="#home">← RETURN TO THE SEVEN</a>
+
     <header class="detail-top">
-      <div class="number">SIN NUMBER 07</div><h1>SLOTH</h1><div class="latin">ACEDIA</div>
+      <div class="number">SIN NUMBER 07</div>
+      <h1>SLOTH</h1>
+      <div class="latin">ACEDIA</div>
       <p class="owner">Belongs to Mark Francis Bernardo</p>
     </header>
+
     <div class="detail-layout">
       <div class="art"><img src="sloth.png" alt="Sloth artwork"></div>
       <article class="copy">
         <h2 class="section-label">THE NATURE OF SIN</h2>
         <p>Sloth is more than simply being lazy. It is spiritual and emotional apathy, neglecting responsibilities, avoiding meaningful effort, and refusing to act even when action is necessary.</p>
+
         <h2 class="section-label">WHY ANGKOR WAT REPRESENTS SLOTH</h2>
         <p>Angkor Wat's extensive galleries and monumental temple towers represent the effort and dedication required to build something lasting. In this symbolic interpretation, nature slowly reclaiming the temple reflects what happens when effort stops and responsibilities are neglected: even great potential can fade through inaction.</p>
       </article>
     </div>
+
     <div class="wonder-label">THE LOST KINGDOM OF TIME<strong>ANGKOR WAT</strong><span>CAMBODIA</span></div>
     <footer class="detail-footer">THE SEVEN DEADLY SINS · SEVEN WONDERS OF CORRUPTION</footer>
   </div>
 </section>
 
+<!-- HTML END -->
+
+
+<!-- JAVASCRIPT START -->
 <script>
-// Get the seven sin cards and the circle that holds them.
+
+// Get all seven sin cards
 const sinCards = document.querySelectorAll(".sin-card");
 
-// Place each sin around the title in the center.
+// Arrange the cards in a circle
 function arrangeSins() {
+
   const radius = window.innerWidth <= 430 ? 39 : 40;
 
   sinCards.forEach((card, index) => {
+
     const angle = (index * 360 / sinCards.length) - 90;
     const radians = angle * Math.PI / 180;
 
@@ -380,12 +863,18 @@ function arrangeSins() {
 
     card.style.left = x + "%";
     card.style.top = y + "%";
+
   });
 }
 
+// Run the function
 arrangeSins();
+
+// Rearrange cards when screen size changes
 window.addEventListener("resize", arrangeSins);
+
 </script>
+<!-- JAVASCRIPT END -->
 
 </body>
 </html>
